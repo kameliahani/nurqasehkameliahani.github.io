@@ -1,44 +1,456 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My SCST1133 E-Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Digital Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
-  <header>
-    <h1>Your Name</h1>
-    <p>SCST1133 Data Engineering Ecosystem</p>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#work">Selected Work</a>
-      <a href="#reflection">Reflection</a>
-    </nav>
-  </header>
 
-  <main>
-    <section id="about">
-      <h2>Professional Profile</h2>
-      <p>Write a short professional introduction here.</p>
-    </section>
+    <!-- TOP DESKTOP NAVIGATION -->
+    <header class="topbar">
 
-    <section id="work">
-      <h2>Selected Work</h2>
-      <article>
-        <h3>Design Thinking and Figma</h3>
-        <img src="images/project-screenshot.png"
-             alt="Screenshot of my Figma prototype">
-        <p>Explain the artifact and your contribution.</p>
-      </article>
-    </section>
+        <div class="brand">
+            <div class="brand-icon">☁</div>
+            <strong>YourNameOS</strong>
+            <span class="directory">| C:\Users\Student\Portfolio</span>
+        </div>
 
-    <section id="reflection">
-      <h2>Course Reflection</h2>
-      <p>Explain what you learned and what you would improve.</p>
-    </section>
-  </main>
+        <nav class="top-nav">
+            <button class="nav-btn active" data-page="home">Home</button>
+            <button class="nav-btn" data-page="about">About.exe</button>
+            <button class="nav-btn" data-page="education">Education</button>
+            <button class="nav-btn" data-page="projects">Projects</button>
+            <button class="nav-btn" data-page="contact">Contact.msg</button>
+        </nav>
 
-  <footer><p>© 2026 Your Name</p></footer>
+        <div class="top-actions">
+            <button id="theme-toggle" class="theme-btn">
+                ☾ Night Blue
+            </button>
+            <span class="clock" id="clock">--:--</span>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN DESKTOP WINDOW -->
+    <main class="desktop">
+
+        <div class="window">
+
+            <!-- WINDOW TITLE BAR -->
+            <div class="window-header">
+
+                <div class="window-controls">
+                    <span class="control red"></span>
+                    <span class="control yellow"></span>
+                    <span class="control green"></span>
+                </div>
+
+                <strong id="window-title">
+                    Welcome.exe — My Digital Space ♡
+                </strong>
+
+                <div class="window-buttons">
+                    <span>−</span>
+                    <span>□</span>
+                    <span>♡</span>
+                </div>
+
+            </div>
+
+
+            <!-- WINDOW TABS -->
+            <div class="window-tabs">
+
+                <button class="tab active" data-page="home">
+                    🏠 Home
+                </button>
+
+                <button class="tab" data-page="about">
+                    👩🏻 Profile.txt
+                </button>
+
+                <button class="tab" data-page="education">
+                    🎓 Academic_Bio.md
+                </button>
+
+                <button class="tab" data-page="projects">
+                    📁 Projects.folder
+                </button>
+
+                <button class="tab" data-page="contact">
+                    💌 Contact.msg
+                </button>
+
+            </div>
+
+
+            <!-- PAGE CONTENT -->
+
+            <div class="window-content">
+
+                <!-- HOME PAGE -->
+                <section class="page active" id="home">
+
+                    <div class="hero">
+
+                        <div class="profile-area">
+
+                            <div class="profile-frame">
+                                <img src="images/profile.jpg"
+                                     alt="My profile picture">
+                            </div>
+
+                            <div class="status">
+                                <span class="online-dot"></span>
+                                Currently learning & growing ✧
+                            </div>
+
+                        </div>
+
+
+                        <div class="hero-text">
+
+                            <span class="degree-label">
+                                ✧ YOUR PROGRAMME · YOUR UNIVERSITY ✧
+                            </span>
+
+                            <h1>
+                                Hi! I'm
+                                <span>Your Name</span> ♡
+                            </h1>
+
+                            <h3>University Student | Future Professional</h3>
+
+                            <p>
+                                Welcome to my little digital space!
+                                I'm a university student passionate about
+                                learning, exploring technology and
+                                creating meaningful projects.
+                            </p>
+
+                            <p>
+                                This portfolio is a collection of my
+                                academic journey, skills, experiences
+                                and achievements.
+                            </p>
+
+
+                            <div class="hero-buttons">
+
+                                <button class="primary-btn"
+                                    data-page="about">
+                                    ♡ About Me
+                                </button>
+
+                                <button class="secondary-btn"
+                                    data-page="projects">
+                                    📂 Explore Projects
+                                </button>
+
+                                <button class="secondary-btn"
+                                    data-page="contact">
+                                    ✉ Contact Me
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ABOUT PAGE -->
+                <section class="page" id="about">
+
+                    <div class="page-heading">
+                        <span>01 / PERSONAL PROFILE</span>
+                        <h1>Get to Know Me ♡</h1>
+                        <p>A little introduction about myself.</p>
+                    </div>
+
+                    <div class="about-layout">
+
+                        <div class="about-card">
+                            <h2>About Me.txt</h2>
+
+                            <p>
+                                Hello! My name is Your Name.
+                                I am currently studying at Your University.
+                            </p>
+
+                            <p>
+                                I enjoy learning new things, exploring
+                                technology, working with others and
+                                challenging myself through academic
+                                projects.
+                            </p>
+
+                            <p>
+                                My goal is to continuously improve my
+                                knowledge and develop the skills needed
+                                for my future career.
+                            </p>
+                        </div>
+
+                        <div class="about-card personal-info">
+                            <h2>Personal Information</h2>
+
+                            <p><b>Name:</b> Your Name</p>
+                            <p><b>University:</b> Your University</p>
+                            <p><b>Programme:</b> Your Programme</p>
+                            <p><b>Year:</b> Your Study Year</p>
+                            <p><b>Interests:</b> Technology, Creativity</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- EDUCATION PAGE -->
+                <section class="page" id="education">
+
+                    <div class="page-heading">
+                        <span>02 / ACADEMIC JOURNEY</span>
+                        <h1>Education & Achievements 🎓</h1>
+                        <p>My educational background and milestones.</p>
+                    </div>
+
+                    <div class="content-card">
+
+                        <span class="date-label">CURRENT</span>
+
+                        <h2>Your University</h2>
+
+                        <h3>Your Programme</h3>
+
+                        <p>
+                            Currently pursuing my studies and developing
+                            knowledge in my chosen field.
+                        </p>
+
+                    </div>
+
+                    <div class="content-card">
+
+                        <span class="date-label">PREVIOUS</span>
+
+                        <h2>Your Previous Institution</h2>
+
+                        <h3>Your Previous Qualification</h3>
+
+                        <p>
+                            Completed my previous education and
+                            developed a strong academic foundation.
+                        </p>
+
+                    </div>
+
+                    <div class="content-card">
+
+                        <h2>Achievements & Certificates</h2>
+
+                        <ul>
+                            <li>Academic achievements</li>
+                            <li>Certificates and workshops</li>
+                            <li>University activities</li>
+                            <li>Other accomplishments</li>
+                        </ul>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PROJECTS PAGE -->
+                <section class="page" id="projects">
+
+                    <div class="page-heading">
+                        <span>03 / MY WORKSPACE</span>
+                        <h1>Projects & Assignments 📁</h1>
+                        <p>Some of the work I have completed.</p>
+                    </div>
+
+                    <div class="project-grid">
+
+                        <article class="project-card">
+
+                            <div class="project-icon">💻</div>
+
+                            <span>PROJECT 01</span>
+
+                            <h2>Smart Recycling Reward System</h2>
+
+                            <p>
+                                A programming project designed to
+                                encourage recycling through a
+                                reward-point system.
+                            </p>
+
+                            <div class="tags">
+                                <span>C++</span>
+                                <span>Programming</span>
+                            </div>
+
+                            <button class="project-btn"
+                                data-project="recycling">
+                                View Details →
+                            </button>
+
+                        </article>
+
+
+                        <article class="project-card">
+
+                            <div class="project-icon">🌐</div>
+
+                            <span>PROJECT 02</span>
+
+                            <h2>Personal Website</h2>
+
+                            <p>
+                                A personal ePortfolio website created
+                                using HTML, CSS and JavaScript.
+                            </p>
+
+                            <div class="tags">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                            </div>
+
+                            <button class="project-btn"
+                                data-project="website">
+                                View Details →
+                            </button>
+
+                        </article>
+
+
+                        <article class="project-card">
+
+                            <div class="project-icon">📚</div>
+
+                            <span>PROJECT 03</span>
+
+                            <h2>Academic Assignments</h2>
+
+                            <p>
+                                A collection of coursework,
+                                presentations and group activities.
+                            </p>
+
+                            <div class="tags">
+                                <span>Research</span>
+                                <span>Teamwork</span>
+                            </div>
+
+                            <button class="project-btn"
+                                data-project="assignments">
+                                View Details →
+                            </button>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- PROJECT DETAIL AREA -->
+                    <div id="project-detail" class="project-detail" hidden>
+
+                        <button id="close-project" class="close-btn">
+                            ← Back to Projects
+                        </button>
+
+                        <h2 id="detail-title"></h2>
+
+                        <p id="detail-description"></p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CONTACT PAGE -->
+                <section class="page" id="contact">
+
+                    <div class="page-heading">
+                        <span>04 / LET'S CONNECT</span>
+                        <h1>Contact Me 💌</h1>
+                        <p>Thank you for visiting my portfolio!</p>
+                    </div>
+
+                    <div class="contact-card">
+
+                        <div class="contact-icon">✉</div>
+
+                        <h2>Let's stay connected!</h2>
+
+                        <p>
+                            Feel free to reach out to me through
+                            the contact information below.
+                        </p>
+
+                        <a href="mailto:yourname@email.com"
+                           class="primary-btn">
+                            Send an Email
+                        </a>
+
+                        <p class="contact-info">
+                            Email: yourname@email.com
+                        </p>
+
+                        <p class="contact-info">
+                            GitHub: github.com/yourusername
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- BOTTOM DOCK -->
+            <div class="dock">
+
+                <button data-page="home" title="Home">🏠</button>
+
+                <button data-page="about" title="About Me">👩🏻</button>
+
+                <button data-page="education" title="Education">🎓</button>
+
+                <button data-page="projects" title="Projects">📁</button>
+
+                <button data-page="contact" title="Contact">💌</button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 Your Name | Made with ♡ and creativity</p>
+    </footer>
+
+
+    <script src="script.js"></script>
+
 </body>
 </html>
