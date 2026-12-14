@@ -141,8 +141,8 @@ themeToggle.addEventListener("click", () => {
     const darkMode = document.body.classList.contains("dark");
 
     themeToggle.textContent = darkMode
-        ? "☀ Day Blue"
-        : "☾ Night Blue";
+        ? "☀ Day Rose"
+        : "☾ Night Rose";
 
 });
 
