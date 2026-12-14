@@ -233,3 +233,11 @@ document.getElementById("close-project").addEventListener(
     "click",
     closeProjectDetails
 );
+
+const initialPage = location.hash.substring(1);
+
+openPage(
+    document.getElementById(initialPage)
+        ? initialPage
+        : "home"
+);
