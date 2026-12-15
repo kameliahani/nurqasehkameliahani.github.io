@@ -1,243 +1,54 @@
-
-// ============================
-// 1. PAGE NAVIGATION
-// ============================
-
-const pages = document.querySelectorAll(".page");
-
-const navigationButtons = document.querySelectorAll(
-    "[data-page]"
-);
-
-const windowTitle = document.getElementById("window-title");
-
-const pageTitles = {
-    home: "Welcome.exe — My Digital Space ♡",
-    about: "About_Me.exe — Personal Profile",
-    education: "Academic_Bio.md — My Education",
-    projects: "Projects.folder — My Work",
-    contact: "Contact.msg — Let's Connect"
+const projectNotes = {
+  recycling: {
+    eyebrow: "PROJECT 01 · C++ PROGRAMMING",
+    title: "Smart Recycling Reward System",
+    text: "A menu-driven programming project proposed for Universiti Teknologi Malaysia. The concept records recycled items by material type and weight, calculates reward points using conversion rates, applies bulk-submission bonuses and represents the value of accumulated points. Its aim is to encourage recycling habits and support a cleaner campus environment."
+  },
+  portfolio: {
+    eyebrow: "PROJECT 02 · FRONT-END DEVELOPMENT",
+    title: "Personal Portfolio Website",
+    text: "This website presents my profile, education, achievements, skills and selected projects. It is designed with HTML, CSS and JavaScript, with responsive layouts and a theme switcher."
+  },
+  assignments: {
+    eyebrow: "PROJECT 03 · COURSEWORK",
+    title: "Academic Assignments",
+    text: "This section represents coursework and exercises completed during my studies. Individual assignment titles, descriptions, screenshots and document links can be added here when they are ready to be shared."
+  }
 };
 
+const dialog = document.getElementById("projectDialog");
+const dialogTitle = document.getElementById("dialogTitle");
+const dialogText = document.getElementById("dialogText");
+const dialogEyebrow = document.getElementById("dialogEyebrow");
+const closeButton = document.getElementById("dialogClose");
 
-function openPage(pageName) {
+document.querySelectorAll("[data-project]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const note = projectNotes[button.dataset.project];
+    if (!note || !dialog) return;
+    dialogEyebrow.textContent = note.eyebrow;
+    dialogTitle.textContent = note.title;
+    dialogText.textContent = note.text;
+    dialog.showModal();
+  });
+});
 
-    // Hide every page
-    pages.forEach(page => {
-        page.classList.remove("active");
-    });
+closeButton?.addEventListener("click", () => dialog.close());
+dialog?.addEventListener("click", (event) => {
+  if (event.target === dialog) dialog.close();
+});
 
-    // Show selected page
-    const selectedPage = document.getElementById(pageName);
-
-    if (!selectedPage) return;
-
-    selectedPage.classList.add("active");
-
-    // Update all navigation buttons
-    navigationButtons.forEach(button => {
-
-        const isActive = button.dataset.page === pageName;
-
-        button.classList.toggle("active", isActive);
-
-    });
-
-    // Update window title
-    windowTitle.textContent = pageTitles[pageName];
-
-    // Close project details when leaving projects
-    if (pageName !== "projects") {
-        closeProjectDetails();
-    }
-
-    // Update browser URL without reloading
-    history.pushState(
-        { page: pageName },
-        "",
-        "#" + pageName
-    );
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
+const themeToggle = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("nurqaseh-theme");
+if (savedTheme === "dark") {
+  document.body.classList.add("dark");
+  themeToggle.textContent = "☀";
 }
-
-
-// Make every navigation button clickable
-navigationButtons.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        openPage(button.dataset.page);
-
-    });
-
+themeToggle?.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  const dark = document.body.classList.contains("dark");
+  themeToggle.textContent = dark ? "☀" : "☾";
+  localStorage.setItem("nurqaseh-theme", dark ? "dark" : "light");
 });
 
-
-// Support browser back and forward buttons
-window.addEventListener("popstate", () => {
-
-    const pageName = location.hash.substring(1) || "home";
-
-    openPage(
-        document.getElementById(pageName)
-            ? pageName
-            : "home"
-    );
-
-});
-
-
-// Open the correct page if a visitor opens a URL with a hash
-const initialPage = location.hash.substring(1);
-
-openPage(
-    document.getElementById(initialPage)
-        ? initialPage
-        : "home"
-);
-
-
-// ============================
-// 2. LIVE CLOCK
-// ============================
-
-function updateClock() {
-
-    const clock = document.getElementById("clock");
-
-    const now = new Date();
-
-    clock.textContent = now.toLocaleTimeString(
-        "en-MY",
-        {
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: true
-        }
-    );
-
-}
-
-updateClock();
-
-setInterval(updateClock, 1000);
-
-
-// ============================
-// 3. NIGHT MODE
-// ============================
-
-const themeToggle = document.getElementById("theme-toggle");
-
-themeToggle.addEventListener("click", () => {
-
-    document.body.classList.toggle("dark");
-
-    const darkMode = document.body.classList.contains("dark");
-
-    themeToggle.textContent = darkMode
-        ? "☀ Day Rose"
-        : "☾ Night Rose";
-
-});
-
-
-// ============================
-// 4. PROJECT DETAILS
-// ============================
-
-const projectInformation = {
-
-    recycling: {
-        title: "Smart Recycling Reward System",
-        description:
-            "This project proposes a menu-driven C++ program " +
-            "that records recyclable materials by type and weight, " +
-            "calculates reward points and encourages sustainable " +
-            "recycling habits."
-    },
-
-    website: {
-        title: "Personal Website Development",
-        description:
-            "This project involves designing and developing " +
-            "an interactive personal portfolio using HTML, CSS " +
-            "and JavaScript. It demonstrates web development " +
-            "and user interface design skills."
-    },
-
-    assignments: {
-        title: "Academic Assignments",
-        description:
-            "This section presents selected university coursework, " +
-            "presentations, research activities and group projects. " +
-            "Each activity contributes to my academic and personal " +
-            "development."
-    }
-
-};
-
-
-const projectButtons = document.querySelectorAll(
-    "[data-project]"
-);
-
-const detailBox = document.getElementById("project-detail");
-
-const detailTitle = document.getElementById("detail-title");
-
-const detailDescription = document.getElementById(
-    "detail-description"
-);
-
-
-projectButtons.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        const projectName = button.dataset.project;
-
-        const project = projectInformation[projectName];
-
-        if (!project) return;
-
-        detailTitle.textContent = project.title;
-
-        detailDescription.textContent = project.description;
-
-        detailBox.hidden = false;
-
-        detailBox.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest"
-        });
-
-    });
-
-});
-
-
-// Close project details
-function closeProjectDetails() {
-
-    detailBox.hidden = true;
-
-}
-
-document.getElementById("close-project").addEventListener(
-    "click",
-    closeProjectDetails
-);
-
-const initialPage = location.hash.substring(1);
-
-openPage(
-    document.getElementById(initialPage)
-        ? initialPage
-        : "home"
-);
+document.getElementById("year").textContent = new Date().getFullYear();
