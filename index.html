@@ -1,469 +1,204 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>My Digital Portfolio</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The digital portfolio of Nurqaseh Kamelia Hani, a Computer Science student in Data Engineering at Universiti Teknologi Malaysia.">
+  <title>Nurqaseh's Journal ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-
-    <!-- TOP DESKTOP NAVIGATION -->
+  <div class="page-shell">
     <header class="topbar">
-
-        <div class="brand">
-            <div class="brand-icon">☁</div>
-            <strong>NurqasehOS</strong>
-            <span class="directory">| C:\Users\Student\Portfolio</span>
-        </div>
-
-        <nav class="top-nav">
-            <button class="nav-btn active" data-page="home">Home</button>
-            <button class="nav-btn" data-page="about">About.exe</button>
-            <button class="nav-btn" data-page="education">Education</button>
-            <button class="nav-btn" data-page="projects">Projects</button>
-            <button class="nav-btn" data-page="contact">Contact.msg</button>
-        </nav>
-
-        <div class="top-actions">
-            <button id="theme-toggle" class="theme-btn">
-                ☾ Night Rose
-            </button>
-            <span class="clock" id="clock">--:--</span>
-        </div>
-
+      <a class="brand" href="#home" aria-label="Nurqaseh's Journal home">
+        <span class="brand-mark">n.</span>
+        <span>nurqaseh's journal</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#story">My Story</a>
+        <a href="#education">Education</a>
+        <a href="#work">My Works</a>
+        <a href="#achievements">Highlights</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark theme">☾</button>
     </header>
 
-
-    <!-- MAIN DESKTOP WINDOW -->
-    <main class="desktop">
-
-        <div class="window">
-
-            <!-- WINDOW TITLE BAR -->
-            <div class="window-header">
-
-                <div class="window-controls">
-                    <span class="control red"></span>
-                    <span class="control yellow"></span>
-                    <span class="control green"></span>
-                </div>
-
-                <strong id="window-title">
-                    Welcome.exe — My Digital Platform ♡
-                </strong>
-
-                <div class="window-buttons">
-                    <span>−</span>
-                    <span>□</span>
-                    <span>♡</span>
-                </div>
-
-            </div>
-
-
-            <!-- WINDOW TABS -->
-            <div class="window-tabs">
-
-                <button class="tab active" data-page="home">
-                    🏠 Home
-                </button>
-
-                <button class="tab" data-page="about">
-                    👩🏻 Profile.txt
-                </button>
-
-                <button class="tab" data-page="education">
-                    🎓 Academic_Bio.md
-                </button>
-
-                <button class="tab" data-page="projects">
-                    📁 Projects.folder
-                </button>
-
-                <button class="tab" data-page="contact">
-                    💌 Contact.msg
-                </button>
-
-            </div>
-
-
-            <!-- PAGE CONTENT -->
-
-            <div class="window-content">
-
-                <!-- HOME PAGE -->
-                <section class="page active" id="home">
-
-                    <div class="hero">
-
-                        <div class="profile-area">
-
-                            <div class="profile-frame">
-                                <img src="images/profile.jpg"
-                                     alt="My profile picture">
-                            </div>
-
-                            <div class="status">
-                                <span class="online-dot"></span>
-                                Currently learning & growing ✧
-                            </div>
-
-                        </div>
-
-
-                        <div class="hero-text">
-
-                            <span class="degree-label">
-                                ✧ Data Engineering · Universiti Teknologi Malaysia ✧
-                            </span>
-
-                            <h1>
-                                Hi! I'm
-                                <span>Nurqaseh Kamelia Hani</span> ♡
-                            </h1>
-
-                            <h3>UTM Student | Future Data Engineer</h3>
-
-                            <p>
-                                Welcome to my little digital platform!
-                                I'm a university student passionate about
-                                learning, exploring technology and
-                                creating meaningful projects.
-                            </p>
-
-                            <p>
-                                This portfolio is a collection of my
-                                academic journey, skills, experiences
-                                and achievements.
-                            </p>
-
-
-                            <div class="hero-buttons">
-
-                                <button class="primary-btn"
-                                    data-page="about">
-                                    ♡ About Me
-                                </button>
-
-                                <button class="secondary-btn"
-                                    data-page="projects">
-                                    📂 Explore Projects
-                                </button>
-
-                                <button class="secondary-btn"
-                                    data-page="contact">
-                                    ✉ Contact Me
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </section>
-
-
-                <!-- ABOUT PAGE -->
-                <section class="page" id="about">
-
-                    <div class="page-heading">
-                        <span>01 / PERSONAL PROFILE</span>
-                        <h1>Let's Get to Know Me ♡</h1>
-                        <p>A little introduction!</p>
-                    </div>
-
-                    <div class="about-layout">
-
-                        <div class="about-card">
-                            <h2>About Me.txt</h2>
-
-                            <p>
-                                Hello! My name is Nurqaseh Kamelia Hani.
-                                I am currently studying at Universiti Teknologi Malaysia.
-                            </p>
-
-                            <p>
-                                I enjoy leading others, exploring new 
-                                technology, working with others and
-                                challenging myself through academic
-                                projects.
-                            </p>
-
-                            <p>
-                                My goal is to continuously improve my
-                                knowledge and develop the skills needed
-                                for my future career.
-                            </p>
-                        </div>
-
-                        <div class="about-card personal-info">
-                            <h2>Personal Information</h2>
-
-                            <p><b>Name:</b> Nurqaseh Kamelia Hani</p>
-                            <p><b>University:</b> Univerisit Teknologi Malaysia</p>
-                            <p><b>Programme:</b> Computer Science[Data Engineering] </p>
-                            <p><b>Year:</b> First Year</p>
-                            <p><b>Interests:</b> Technology, Leadership</p>
-                        </div>
-
-                    </div>
-
-                </section>
-
-
-                <!-- EDUCATION PAGE -->
-                <section class="page" id="education">
-
-                    <div class="page-heading">
-                        <span>02 / ACADEMIC JOURNEY</span>
-                        <h1>Education & Achievements 🎓</h1>
-                        <p>MRSM BENTONG [2020-2024]
-                            SPM : 6A 3B 
-                            ACHIEVEMENT : - SETIAUSAHA BADAN WAKIL PELAJAR 2023/2024
-                                         - AHLI JAWATANKUASA BADAN DAKWAH ROHANI [2021-2023] 
-                                         - PESERTA MALAYSIA FUTURE LEADERS SCHOOL PERINGKAT 2024
-                                         - NAIB JOHAN ESPROF PERINGKAT MAKTAB 2024
-                                         - TEMPAT KE-3 
-                            KOLEJ MATRIKULASI SELANGOR [2025-2026]
-                            CGPA : 3.84 
-                            ACHIEVEMENT : - EXCO AKADEMIK JAWATANKUASA PERWAKILAN PELAJAR 2025/2026
-                                         - PESERTA CABARAN REKA BENTUK JAMBATAN 3D PERINGKAT KEBANGSAAN 2025 
-                                         - MENTOR PROGRAM MASTERMATHS SEMESTER 1/SEMESTER 2
-                            
-                            .</p>
-                    </div>
-
-                    <div class="content-card">
-
-                        <span class="date-label">CURRENT</span>
-
-                        <h2>Your University</h2>
-
-                        <h3>Your Programme</h3>
-
-                        <p>
-                            Currently pursuing my studies and developing
-                            knowledge in my chosen field.
-                        </p>
-
-                    </div>
-
-                    <div class="content-card">
-
-                        <span class="date-label">PREVIOUS</span>
-
-                        <h2>Your Previous Institution</h2>
-
-                        <h3>Your Previous Qualification</h3>
-
-                        <p>
-                            Completed my previous education and
-                            developed a strong academic foundation.
-                        </p>
-
-                    </div>
-
-                    <div class="content-card">
-
-                        <h2>Achievements & Certificates</h2>
-
-                        <ul>
-                            <li>Academic achievements</li>
-                            <li>Certificates and workshops</li>
-                            <li>University activities</li>
-                            <li>Other accomplishments</li>
-                        </ul>
-
-                    </div>
-
-                </section>
-
-
-                <!-- PROJECTS PAGE -->
-                <section class="page" id="projects">
-
-                    <div class="page-heading">
-                        <span>03 / MY WORKSPACE</span>
-                        <h1>Projects & Assignments 📁</h1>
-                        <p>Some of the work I have completed.</p>
-                    </div>
-
-                    <div class="project-grid">
-
-                        <article class="project-card">
-
-                            <div class="project-icon">💻</div>
-
-                            <span>PROJECT 01</span>
-
-                            <h2>Smart Recycling Reward System</h2>
-
-                            <p>
-                                A programming project designed to
-                                encourage recycling through a
-                                reward-point system.
-                            </p>
-
-                            <div class="tags">
-                                <span>C++</span>
-                                <span>Programming</span>
-                            </div>
-
-                            <button class="project-btn"
-                                data-project="recycling">
-                                View Details →
-                            </button>
-
-                        </article>
-
-
-                        <article class="project-card">
-
-                            <div class="project-icon">🌐</div>
-
-                            <span>PROJECT 02</span>
-
-                            <h2>Personal Website</h2>
-
-                            <p>
-                                A personal ePortfolio website created
-                                using HTML, CSS and JavaScript.
-                            </p>
-
-                            <div class="tags">
-                                <span>HTML</span>
-                                <span>CSS</span>
-                                <span>JavaScript</span>
-                            </div>
-
-                            <button class="project-btn"
-                                data-project="website">
-                                View Details →
-                            </button>
-
-                        </article>
-
-
-                        <article class="project-card">
-
-                            <div class="project-icon">📚</div>
-
-                            <span>PROJECT 03</span>
-
-                            <h2>Academic Assignments</h2>
-
-                            <p>
-                                A collection of coursework,
-                                presentations and group activities.
-                            </p>
-
-                            <div class="tags">
-                                <span>Research</span>
-                                <span>Teamwork</span>
-                            </div>
-
-                            <button class="project-btn"
-                                data-project="assignments">
-                                View Details →
-                            </button>
-
-                        </article>
-
-                    </div>
-
-
-                    <!-- PROJECT DETAIL AREA -->
-                    <div id="project-detail" class="project-detail" hidden>
-
-                        <button id="close-project" class="close-btn">
-                            ← Back to Projects
-                        </button>
-
-                        <h2 id="detail-title"></h2>
-
-                        <p id="detail-description"></p>
-
-                    </div>
-
-                </section>
-
-
-                <!-- CONTACT PAGE -->
-                <section class="page" id="contact">
-
-                    <div class="page-heading">
-                        <span>04 / LET'S CONNECT</span>
-                        <h1>Contact Me 💌</h1>
-                        <p>Thank you for visiting my portfolio!</p>
-                    </div>
-
-                    <div class="contact-card">
-
-                        <div class="contact-icon">✉</div>
-
-                        <h2>Let's stay connected!</h2>
-
-                        <p>
-                            Feel free to reach out to me through
-                            the contact information below.
-                        </p>
-
-                        <a href="mailto:yourname@email.com"
-                           class="primary-btn">
-                            Send an Email
-                        </a>
-
-                        <p class="contact-info">
-                            Email: yourname@email.com
-                        </p>
-
-                        <p class="contact-info">
-                            GitHub: github.com/yourusername
-                        </p>
-
-                    </div>
-
-                </section>
-
-            </div>
-
-
-            <!-- BOTTOM DOCK -->
-            <div class="dock">
-
-                <button data-page="home" title="Home">🏠</button>
-
-                <button data-page="about" title="About Me">👩🏻</button>
-
-                <button data-page="education" title="Education">🎓</button>
-
-                <button data-page="projects" title="Projects">📁</button>
-
-                <button data-page="contact" title="Contact">💌</button>
-
-            </div>
-
+    <main>
+      <section class="hero section" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE INTRODUCTION</p>
+          <h1>Collecting ideas,<br><em>creating possibilities.</em></h1>
+          <p class="hero-lead">Hello, I'm <strong>Nurqaseh Kamelia Hani</strong> — a Computer Science student specialising in Data Engineering at Universiti Teknologi Malaysia.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#story">Get to know me <span>↗</span></a>
+            <a class="text-link" href="#work">Explore my work <span>→</span></a>
+          </div>
+          <div class="hero-note"><span class="note-star">✳</span><span>Learning something new, one day at a time.</span></div>
         </div>
+        <div class="hero-art">
+          <div class="photo-frame">
+            <div class="photo-label">A page from my story</div>
+            <img src="images/profile.jpg" alt="Portrait of Nurqaseh Kamelia Hani" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="photo-placeholder"><span>♡</span><small>Add your photo<br>to images/profile.jpg</small></div>
+          </div>
+          <div class="sticker sticker-one">hello!<br>there ♡</div>
+          <div class="sticker sticker-two">UTM<br>student</div>
+          <span class="doodle doodle-star">✳</span>
+          <span class="doodle doodle-heart">♡</span>
+        </div>
+      </section>
 
+      <section class="ticker" aria-label="Portfolio themes">
+        <div>CURIOUS MIND <span>✳</span> DATA & TECHNOLOGY <span>✳</span> CREATIVE THINKING <span>✳</span> ALWAYS LEARNING <span>✳</span> CURIOUS MIND <span>✳</span></div>
+      </section>
+
+      <section class="section story-section" id="story">
+        <div class="section-heading">
+          <p class="eyebrow">01 / THE PERSON BEHIND THE PAGE</p>
+          <h2>A little <em>about me.</em></h2>
+        </div>
+        <div class="story-grid">
+          <div class="story-card paper-card">
+            <span class="card-index">01</span>
+            <h3>My story</h3>
+            <p>I am a university student at Universiti Teknologi Malaysia, pursuing Computer Science with a specialisation in Data Engineering. I enjoy exploring technology, working with others and taking part in academic projects that help me grow.</p>
+            <p>I value curiosity, teamwork and continuous learning. I hope to keep building my knowledge and use technology to create useful solutions.</p>
+            <div class="signature">Nurqaseh ♡</div>
+          </div>
+          <aside class="quick-facts">
+            <div class="fact"><span class="fact-icon">⌂</span><div><small>UNIVERSITY</small><strong>Universiti Teknologi Malaysia</strong></div></div>
+            <div class="fact"><span class="fact-icon">✿</span><div><small>PROGRAMME</small><strong>Computer Science (Data Engineering)</strong></div></div>
+            <div class="fact"><span class="fact-icon">✎</span><div><small>CURRENT STAGE</small><strong>Undergraduate student</strong></div></div>
+            <div class="fact"><span class="fact-icon">♡</span><div><small>WHAT I VALUE</small><strong>Growth · Collaboration · Curiosity</strong></div></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section education-section" id="education">
+        <div class="section-heading">
+          <p class="eyebrow">02 / MY LEARNING JOURNEY</p>
+          <h2>Education & <em>experience.</em></h2>
+          <p class="section-intro">A timeline of the places, roles and experiences that have shaped my learning journey.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-date">2026 — PRESENT</div>
+            <div class="timeline-content paper-card">
+              <span class="timeline-dot"></span>
+              <p class="mini-label">UNDERGRADUATE STUDIES</p>
+              <h3>Universiti Teknologi Malaysia</h3>
+              <p class="muted">Computer Science · Data Engineering</p>
+              <p>Continuing my studies in computing and developing a foundation in data engineering and technology.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">2025 — 2026</div>
+            <div class="timeline-content paper-card">
+              <span class="timeline-dot"></span>
+              <p class="mini-label">PRE-UNIVERSITY</p>
+              <h3>Kolej Matrikulasi Selangor</h3>
+              <p class="muted">CGPA: 3.84</p>
+              <ul>
+                <li>EXCO Akademik, Jawatankuasa Perwakilan Pelajar 2025/2026.</li>
+                <li>Participant, National 3D Bridge Design Challenge 2025.</li>
+                <li>Mentor, MasterMaths Programme (Semester 1 and Semester 2).</li>
+              </ul>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">2020 — 2024</div>
+            <div class="timeline-content paper-card">
+              <span class="timeline-dot"></span>
+              <p class="mini-label">SECONDARY EDUCATION</p>
+              <h3>MRSM Bentong</h3>
+              <p class="muted">SPM: 6A 3B</p>
+              <ul>
+                <li>Secretary, Student Representative Council 2023/2024.</li>
+                <li>Committee member, Badan Dakwah Rohani (2021–2023).</li>
+                <li>Participant, Malaysia Future Leaders School 2024.</li>
+                <li>Runner-up, ESPROF at college level (2024).</li>
+              </ul>
+              <p class="small-note">An additional third-place achievement is listed in my original notes; its event name can be added once confirmed.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section work-section" id="work">
+        <div class="section-heading heading-row">
+          <div><p class="eyebrow">03 / THINGS I'VE WORKED ON</p><h2>Selected <em>works.</em></h2></div>
+          <span class="section-count">A growing collection · 03</span>
+        </div>
+        <div class="project-grid">
+          <article class="project-card project-featured">
+            <div class="project-visual visual-recycle"><span class="visual-symbol">↻</span><span class="visual-caption">PROJECT 01</span><span class="visual-stamp">C++</span></div>
+            <div class="project-info"><p class="mini-label">PROGRAMMING PROJECT</p><h3>Smart Recycling Reward System</h3><p>A menu-driven concept that records recyclable materials by type and weight, calculates reward points and encourages recycling participation.</p><button class="project-link" data-project="recycling" type="button">Read project note <span>↗</span></button></div>
+          </article>
+          <article class="project-card">
+            <div class="project-visual visual-web"><span class="browser-dots">● ● ●</span><span class="web-type">my digital<br>space<span>_</span></span><span class="visual-caption">PROJECT 02</span></div>
+            <div class="project-info"><p class="mini-label">WEB DEVELOPMENT</p><h3>Personal Portfolio Website</h3><p>A responsive personal website built to introduce my background, education and selected work using front-end web technologies.</p><button class="project-link" data-project="portfolio" type="button">Read project note <span>↗</span></button></div>
+          </article>
+          <article class="project-card">
+            <div class="project-visual visual-study"><span class="study-sheet">A+<br><small>LEARN / BUILD / REPEAT</small></span><span class="visual-caption">PROJECT 03</span></div>
+            <div class="project-info"><p class="mini-label">ACADEMIC WORK</p><h3>Academic Assignments</h3><p>A collection of coursework and exercises that document my learning in programming, computing and problem-solving.</p><button class="project-link" data-project="assignments" type="button">Read project note <span>↗</span></button></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section highlights-section" id="achievements">
+        <div class="section-heading">
+          <p class="eyebrow">04 / MILESTONES ALONG THE WAY</p>
+          <h2>Small steps, <em>meaningful growth.</em></h2>
+        </div>
+        <div class="highlight-grid">
+          <div class="highlight-card"><span>✧</span><strong>3.84</strong><small>Matriculation CGPA</small></div>
+          <div class="highlight-card"><span>✿</span><strong>6A 3B</strong><small>SPM results</small></div>
+          <div class="highlight-card"><span>↗</span><strong>Leadership</strong><small>Student representative roles</small></div>
+          <div class="highlight-card"><span>♡</span><strong>Mentorship</strong><small>MasterMaths programme</small></div>
+        </div>
+      </section>
+
+      <section class="section skills-section" id="skills">
+        <div class="section-heading">
+          <p class="eyebrow">05 / MY TOOLKIT</p>
+          <h2>Things I'm <em>learning.</em></h2>
+          <p class="section-intro">A snapshot of the tools and skills I have explored through coursework and personal projects.</p>
+        </div>
+        <div class="skill-tags">
+          <span>C++</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Problem Solving</span><span>Teamwork</span><span>Communication</span><span>Leadership</span>
+        </div>
+        <p class="small-note centered-note">This list reflects technologies and skills mentioned in my current portfolio materials; it will grow as I gain more experience.</p>
+      </section>
+
+      <section class="contact-section section" id="contact">
+        <div class="contact-card">
+          <p class="eyebrow">06 / LET'S CONNECT</p>
+          <h2>Have something<br><em>in mind?</em></h2>
+          <p>I'm always open to learning, sharing ideas and connecting with others. Feel free to reach out.</p>
+          <a class="button button-light" href="mailto:YOUR_EMAIL@example.com">Send me an email <span>↗</span></a>
+          <span class="contact-decoration">♡</span>
+        </div>
+      </section>
     </main>
 
-
-    <footer>
-        <p>© 2026 Your Name | Made with ♡ and creativity</p>
+    <footer class="footer">
+      <a class="brand" href="#home"><span class="brand-mark">n.</span><span>nurqaseh's journal</span></a>
+      <span>Made with care · © <span id="year"></span> Nurqaseh Kamelia Hani</span>
+      <a href="#home" class="back-top">Back to top ↑</a>
     </footer>
+  </div>
 
-
-    <script src="script.js"></script>
-
+  <dialog class="project-dialog" id="projectDialog">
+    <button class="dialog-close" id="dialogClose" aria-label="Close project details">×</button>
+    <p class="eyebrow" id="dialogEyebrow">PROJECT NOTE</p>
+    <h2 id="dialogTitle">Project title</h2>
+    <p id="dialogText"></p>
+    <p class="dialog-footnote">More details and supporting materials can be added here as the project develops.</p>
+  </dialog>
 </body>
 </html>
