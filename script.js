@@ -1,46 +1,124 @@
-const themeToggle = document.getElementById("themeToggle");
-const savedTheme = localStorage.getItem("nurqaseh-theme");
+// Shared behaviour for the SCST1133 coursework and personal portfolio.
 
-if (savedTheme === "dark") {
-  document.body.classList.add("dark");
-  if (themeToggle) themeToggle.textContent = "☀";
-}
+document.addEventListener("DOMContentLoaded", () => {
+  const themeToggle = document.getElementById("themeToggle");
+  const courseTab = document.getElementById("courseTab");
+  const personalTab = document.getElementById("personalTab");
+  const courseView = document.getElementById("courseView");
+  const personalView = document.getElementById("personalView");
+  const mainNav = document.querySelector(".main-nav");
 
-themeToggle?.addEventListener("click", () => {
-  document.body.classList.toggle("dark");
-  const isDark = document.body.classList.contains("dark");
-  themeToggle.textContent = isDark ? "☀" : "☾";
-  localStorage.setItem("nurqaseh-theme", isDark ? "dark" : "light");
+  // Theme toggle
+  try {
+    const savedTheme = localStorage.getItem("nurqaseh-theme");
+    if (savedTheme === "dark") document.body.classList.add("dark");
+    if (themeToggle) {
+      themeToggle.textContent = document.body.classList.contains("dark") ? "☀" : "☾";
+      themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        const dark = document.body.classList.contains("dark");
+        themeToggle.textContent = dark ? "☀" : "☾";
+        localStorage.setItem("nurqaseh-theme", dark ? "dark" : "light");
+      });
+    }
+  } catch (error) {
+    themeToggle?.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeToggle.textContent = document.body.classList.contains("dark") ? "☀" : "☾";
+    });
+  }
+
+  // Current year
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Photo slideshow: each portfolio view has its own slideshow.
+  document.querySelectorAll(".profile-slideshow").forEach((slideshow) => {
+    const photos = slideshow.querySelectorAll(".profile-photo");
+    if (photos.length < 2) return;
+    let active = 0;
+    window.setInterval(() => {
+      photos[active].classList.remove("active");
+      active = (active + 1) % photos.length;
+      photos[active].classList.add("active");
+    }, 4000);
+  });
+
+  // Switch between the two portfolios.
+  function showPortfolio(view, updateHash = false) {
+    if (!courseView || !personalView || !courseTab || !personalTab) return;
+    const personal = view === "personal";
+    courseView.hidden = personal;
+    personalView.hidden = !personal;
+    courseTab.classList.toggle("active", !personal);
+    personalTab.classList.toggle("active", personal);
+    courseTab.setAttribute("aria-selected", String(!personal));
+    personalTab.setAttribute("aria-selected", String(personal));
+    if (mainNav) mainNav.hidden = personal;
+    if (updateHash) history.replaceState(null, "", personal ? "#personal" : "#course");
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  courseTab?.addEventListener("click", () => showPortfolio("course", true));
+  personalTab?.addEventListener("click", () => showPortfolio("personal", true));
+  if (location.hash === "#personal") showPortfolio("personal");
+  else showPortfolio("course");
+
+  // Project detail pop-ups in the personal portfolio.
+  const projectDialog = document.getElementById("projectDialog");
+  const dialogTitle = document.getElementById("dialogTitle");
+  const dialogText = document.getElementById("dialogText");
+  const dialogEyebrow = document.getElementById("dialogEyebrow");
+  const dialogClose = document.getElementById("dialogClose");
+  const projectDetails = {
+    recycling: {
+      eyebrow: "UNIVERSITY PROJECT · C++",
+      title: "Smart Recycling Reward System",
+      text: "A menu-driven C++ project concept that records recyclable materials by type and weight, calculates reward points using conversion rates, applies bulk submission bonuses and helps encourage recycling participation."
+    },
+    portfolio: {
+      eyebrow: "FRONT-END DEVELOPMENT",
+      title: "Personal Portfolio Website",
+      text: "A personal website created to introduce my background, education, achievements and selected work using HTML, CSS and JavaScript."
+    },
+    assignments: {
+      eyebrow: "ACADEMIC WORK",
+      title: "Academic Assignments",
+      text: "A collection of coursework and exercises that document my learning in programming, computing fundamentals and problem-solving."
+    }
+  };
+
+  document.querySelectorAll("[data-project]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const detail = projectDetails[button.dataset.project];
+      if (!detail || !projectDialog) return;
+      if (dialogEyebrow) dialogEyebrow.textContent = detail.eyebrow;
+      if (dialogTitle) dialogTitle.textContent = detail.title;
+      if (dialogText) dialogText.textContent = detail.text;
+      if (typeof projectDialog.showModal === "function") projectDialog.showModal();
+      else projectDialog.setAttribute("open", "");
+    });
+  });
+
+  dialogClose?.addEventListener("click", () => {
+    if (projectDialog?.open) projectDialog.close();
+    else projectDialog?.removeAttribute("open");
+  });
+  projectDialog?.addEventListener("click", (event) => {
+    if (event.target === projectDialog && projectDialog.open) projectDialog.close();
+  });
+
+  // Links within the personal portfolio should switch view before scrolling.
+  personalView?.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const targetId = link.getAttribute("href").slice(1);
+      if (!targetId || targetId === "personal") return;
+      const target = personalView.querySelector('[id="' + CSS.escape(targetId) + '"]');
+      if (target) {
+        event.preventDefault();
+        if (personalView.hidden) showPortfolio("personal");
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
 });
-
-const year = document.getElementById("year");
-if (year) year.textContent = new Date().getFullYear();
-
-const photos = document.querySelectorAll(".profile-photo");
-if (photos.length > 1) {
-  let currentPhoto = 0;
-  window.setInterval(() => {
-    photos[currentPhoto].classList.remove("active");
-    currentPhoto = (currentPhoto + 1) % photos.length;
-    photos[currentPhoto].classList.add("active");
-  }, 4000);
-}
-
-const courseTab = document.getElementById("courseTab");
-const personalTab = document.getElementById("personalTab");
-const courseView = document.getElementById("courseView");
-const personalView = document.getElementById("personalView");
-
-function showPortfolio(view) {
-  const showPersonal = view === "personal";
-  courseView.hidden = showPersonal;
-  personalView.hidden = !showPersonal;
-  courseTab.classList.toggle("active", !showPersonal);
-  personalTab.classList.toggle("active", showPersonal);
-  courseTab.setAttribute("aria-selected", String(!showPersonal));
-  personalTab.setAttribute("aria-selected", String(showPersonal));
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-courseTab?.addEventListener("click", () => showPortfolio("course"));
-personalTab?.addEventListener("click", () => showPortfolio("personal"));
