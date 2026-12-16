@@ -209,3 +209,19 @@ body.dark .evidence-section{background:#292127}
 #personalView .contact-decoration{position:absolute;right:22%;top:-55px;color:rgba(255,255,255,.08);font-size:180px;line-height:1}
 @media(max-width:950px){#personalView .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#personalView .highlight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){#personalView .work-section,#personalView .highlights-section,#personalView .contact-section{padding:65px 7%}#personalView .heading-row{align-items:flex-start;flex-direction:column}#personalView .project-grid,#personalView .contact-grid{grid-template-columns:1fr}#personalView .project-info>p:not(.mini-label){min-height:0}#personalView .highlight-grid{grid-template-columns:1fr}#personalView .highlight-card.featured-achievement{grid-column:auto}#personalView .cv-container{padding:25px;align-items:flex-start}#personalView .cv-buttons{width:100%;flex-direction:column}#personalView .cv-btn{width:100%}}
+
+#personalView .project-card{position:relative}
+#personalView .project-visual{isolation:isolate}
+#personalView .project-visual:after{content:"";position:absolute;width:150px;height:150px;border:1px solid rgba(255,255,255,.55);border-radius:42% 58% 63% 37%;transform:rotate(25deg);transition:transform .45s ease;z-index:-1}
+#personalView .project-card:hover .project-visual:after{transform:rotate(70deg) scale(1.2)}
+#personalView .project-link,#personalView .achievement-more{margin-top:12px;display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--rose);border-radius:30px;background:transparent;color:var(--rose-dark);font:700 10px var(--sans);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+#personalView .project-link:hover,#personalView .achievement-more:hover{background:var(--rose-dark);color:#fffaf4;transform:translateY(-2px)}
+#personalView .highlight-card{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+#personalView .highlight-card:before{content:"";position:absolute;width:95px;height:95px;border:1px solid rgba(177,126,132,.25);border-radius:50%;right:-35px;top:-35px;transition:transform .35s ease}
+#personalView .highlight-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(100,66,67,.1);border-color:var(--rose)}
+#personalView .highlight-card:hover:before{transform:scale(1.5)}
+#personalView .highlight-card .achievement-more{align-self:flex-start;margin-top:auto}
+#personalView .featured-achievement .achievement-more{border-color:#fffaf4;color:#fffaf4}
+#personalView .featured-achievement .achievement-more:hover{background:#fffaf4;color:var(--rose-dark)}
+#personalView .featured-achievement .achievement-symbol{font-size:30px;color:#fff1d8}
+@media(max-width:650px){#personalView .project-link,#personalView .achievement-more{min-height:40px}}
