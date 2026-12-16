@@ -459,3 +459,10 @@ body.dark #personalView .fact:before{border-color:rgba(211,155,161,.2)}
   #courseView .section-heading:after,#personalView .section-heading:after,
   #courseView .topic-card:after,#personalView .fact:after{animation:none!important}
 }
+
+
+/* Keep the official Faculty of Computing logo clearly visible on every theme */
+#courseView .faculty-strip{position:relative;display:flex;align-items:center;justify-content:center;gap:25px;min-height:150px}
+#courseView .faculty-strip img{display:block!important;visibility:visible!important;opacity:1!important;flex:0 1 380px;width:min(380px,55vw)!important;max-width:100%;height:auto!important;max-height:118px;object-fit:contain;object-position:center;padding:10px 14px;background:#fff;border:1px solid #eee6e3;border-radius:8px;filter:none!important}
+body.dark #courseView .faculty-strip img{background:#fff;border-color:#e8ddda;box-shadow:0 5px 18px rgba(0,0,0,.22)}
+@media(max-width:650px){#courseView .faculty-strip{gap:14px;min-height:0}#courseView .faculty-strip img{flex:0 1 100%;width:min(360px,88vw)!important;max-height:105px}}
