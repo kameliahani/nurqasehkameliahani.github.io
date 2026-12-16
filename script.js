@@ -142,4 +142,35 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+  
+  // Personal portfolio section dock: smooth navigation and active-section state.
+  const dockLinks = [...document.querySelectorAll("#personalView [data-section-link]")];
+  const dockTargets = dockLinks
+    .map((link) => document.getElementById(link.dataset.sectionLink))
+    .filter(Boolean);
+  dockLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const target = document.getElementById(link.dataset.sectionLink);
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      history.replaceState(null, "", "#personal-" + link.dataset.sectionLink);
+    });
+  });
+  if ("IntersectionObserver" in window && dockTargets.length) {
+    const dockObserver = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      dockLinks.forEach((link) => {
+        const active = link.dataset.sectionLink === visible.target.id;
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }, { rootMargin: "-22% 0px -58% 0px", threshold: [0, 0.15, 0.35, 0.6] });
+    dockTargets.forEach((target) => dockObserver.observe(target));
+  }
+
 });
