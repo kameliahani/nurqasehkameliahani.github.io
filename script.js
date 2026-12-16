@@ -61,6 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   courseTab?.addEventListener("click", () => showPortfolio("course", true));
   personalTab?.addEventListener("click", () => showPortfolio("personal", true));
+  document.getElementById("openPersonalPortfolio")?.addEventListener("click", () => showPortfolio("personal", true));
   if (location.hash === "#personal") showPortfolio("personal");
   else showPortfolio("course");
 
