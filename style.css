@@ -225,3 +225,62 @@ body.dark .evidence-section{background:#292127}
 #personalView .featured-achievement .achievement-more:hover{background:#fffaf4;color:var(--rose-dark)}
 #personalView .featured-achievement .achievement-symbol{font-size:30px;color:#fff1d8}
 @media(max-width:650px){#personalView .project-link,#personalView .achievement-more{min-height:40px}}
+
+
+/* Editorial refresh: About me + Education journey */
+#personalView .story-section{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--paper) 0%,var(--cream) 68%,var(--blush) 100%)}
+#personalView .story-section:before{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(177,126,132,.16);border-radius:50%;right:-150px;top:90px;pointer-events:none}
+#personalView .story-heading{position:relative;z-index:1}
+#personalView .story-heading .section-intro{max-width:560px}
+#personalView .story-layout{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:24px;align-items:stretch;margin-top:34px}
+#personalView .story-card{position:relative;overflow:hidden;padding:clamp(27px,4vw,48px);border:1px solid var(--line);border-radius:18px;background:rgba(255,250,244,.88);box-shadow:0 18px 45px rgba(100,66,67,.08)}
+#personalView .story-card:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(177,126,132,.18);border-radius:50%;right:-92px;bottom:-105px}
+#personalView .story-card-top{display:flex;justify-content:space-between;align-items:center}
+#personalView .story-kicker{font-size:9px;font-weight:700;letter-spacing:.16em;color:var(--rose-dark)}
+#personalView .story-sparkle{font-size:25px;color:var(--rose)}
+#personalView .story-card h3{font:500 clamp(29px,4vw,43px)/1.16 var(--serif);margin:24px 0 20px;color:var(--ink)}
+#personalView .story-card h3 em{color:var(--rose-dark);font-weight:500}
+#personalView .story-card>p{max-width:650px;color:var(--muted);font-size:12px;line-height:2;margin:0 0 14px}
+#personalView .story-signoff{position:relative;z-index:1;display:flex;align-items:center;gap:14px;margin-top:32px}
+#personalView .story-signoff .signature{font:italic 22px var(--serif);color:var(--rose-dark)}
+#personalView .story-signoff-line{height:1px;flex:1;background:var(--line)}
+#personalView .story-signoff-note{font-size:9px;color:var(--muted)}
+#personalView .story-side{display:flex;flex-direction:column;gap:15px}
+#personalView .story-quote{position:relative;overflow:hidden;padding:22px 25px;border-radius:16px;background:var(--rose-dark);color:#fffaf4}
+#personalView .quote-mark{position:absolute;right:18px;top:-17px;font:100px var(--serif);color:rgba(255,255,255,.13)}
+#personalView .story-quote p{position:relative;margin:4px 0 7px;font:500 23px/1.25 var(--serif)}
+#personalView .quote-caption{font-size:9px;letter-spacing:.08em;color:#f1dfe0}
+#personalView .quick-facts{display:grid;gap:9px}
+#personalView .fact{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,250,244,.78);transition:transform .2s,border-color .2s,box-shadow .2s}
+#personalView .fact:hover{transform:translateX(4px);border-color:var(--rose);box-shadow:0 8px 20px rgba(100,66,67,.06)}
+#personalView .fact-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--blush);color:var(--rose-dark);font-size:17px}
+#personalView .fact small{display:block;margin-bottom:4px;font-size:8px;letter-spacing:.13em;color:var(--rose-dark);font-weight:700}
+#personalView .fact strong{display:block;font-size:10px;line-height:1.5;color:var(--ink)}
+#personalView .fact-number{font:italic 14px var(--serif);color:#c8a6a8}
+#personalView .education-section{position:relative;background:var(--cream);overflow:hidden}
+#personalView .education-heading .section-intro{max-width:620px}
+#personalView .education-intro-strip{display:flex;align-items:center;gap:12px;margin:30px 0 28px;color:var(--rose-dark);font-size:9px;font-weight:700;letter-spacing:.13em}
+#personalView .education-intro-icon{font-size:20px}
+#personalView .education-intro-rule{height:1px;max-width:100px;flex:1;background:var(--blush-deep)}
+#personalView .editorial-timeline{position:relative;max-width:1000px;margin:0 auto;display:grid;gap:22px}
+#personalView .editorial-timeline:before{content:"";position:absolute;left:145px;top:12px;bottom:20px;width:1px;background:linear-gradient(var(--rose),var(--blush-deep),transparent)}
+#personalView .editorial-timeline .timeline-item{position:relative;display:grid;grid-template-columns:120px minmax(0,1fr);gap:52px;align-items:start}
+#personalView .editorial-timeline .timeline-date{padding-top:25px;text-align:right}
+#personalView .timeline-date span{display:block;margin-bottom:7px;font-size:8px;font-weight:700;letter-spacing:.13em;color:var(--rose-dark)}
+#personalView .timeline-date strong{font:500 14px var(--serif);color:var(--ink)}
+#personalView .editorial-timeline .timeline-content{position:relative;padding:25px 30px;border:1px solid var(--line);border-radius:15px;background:var(--paper);box-shadow:0 12px 30px rgba(100,66,67,.055);transition:transform .22s,box-shadow .22s,border-color .22s}
+#personalView .editorial-timeline .timeline-content:hover{transform:translateY(-4px);border-color:var(--rose);box-shadow:0 18px 38px rgba(100,66,67,.1)}
+#personalView .editorial-timeline .timeline-dot{position:absolute;left:-43px;top:30px;width:13px;height:13px;border:3px solid var(--cream);border-radius:50%;background:var(--rose);box-shadow:0 0 0 1px var(--rose)}
+#personalView .timeline-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#personalView .timeline-card-head .mini-label{margin:0;color:var(--rose-dark);font-size:9px;letter-spacing:.12em}
+#personalView .timeline-status,.timeline-result{display:inline-flex;padding:6px 10px;border-radius:30px;background:var(--blush);color:var(--rose-dark);font-size:8px;font-weight:700;letter-spacing:.06em}
+#personalView .timeline-content h3{margin:12px 0 5px;font:500 25px/1.2 var(--serif);color:var(--ink)}
+#personalView .timeline-content .muted{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+#personalView .timeline-divider{height:1px;margin:18px 0 14px;background:var(--line)}
+#personalView .timeline-subtitle{margin:0 0 9px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rose-dark)}
+#personalView .timeline-highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px;margin:0;padding:0;list-style:none}
+#personalView .timeline-highlights li{display:flex;align-items:flex-start;gap:8px;color:var(--muted);font-size:10px;line-height:1.7}
+#personalView .timeline-highlights li span{flex:0 0 auto;color:var(--rose);font-size:12px}
+#personalView .current-chapter .timeline-content{border-color:rgba(177,126,132,.55);background:linear-gradient(135deg,#fffaf4,#f9eeee)}
+@media(max-width:800px){#personalView .story-layout{grid-template-columns:1fr}#personalView .story-side{display:grid;grid-template-columns:1fr 1.2fr;align-items:stretch}#personalView .editorial-timeline:before{left:112px}#personalView .editorial-timeline .timeline-item{grid-template-columns:90px minmax(0,1fr);gap:44px}#personalView .editorial-timeline .timeline-dot{left:-38px}}
+@media(max-width:600px){#personalView .story-side{grid-template-columns:1fr}#personalView .story-card{padding:27px 23px}#personalView .story-signoff{flex-wrap:wrap}#personalView .story-signoff-line{min-width:30px}#personalView .story-signoff-note{width:100%;padding-left:2px}#personalView .education-intro-strip{font-size:8px;gap:8px}#personalView .editorial-timeline{gap:18px}#personalView .editorial-timeline:before{left:8px;top:8px}#personalView .editorial-timeline .timeline-item{display:block;padding-left:30px}#personalView .editorial-timeline .timeline-date{padding:0 0 9px;text-align:left}#personalView .editorial-timeline .timeline-date span{display:inline;margin-right:8px}#personalView .editorial-timeline .timeline-date strong{font-size:12px}#personalView .editorial-timeline .timeline-dot{left:-28px;top:39px}#personalView .editorial-timeline .timeline-content{padding:21px 19px}#personalView .timeline-content h3{font-size:22px}#personalView .timeline-highlights{grid-template-columns:1fr;gap:7px}}
