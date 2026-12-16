@@ -118,3 +118,13 @@ body.dark .evidence-section{background:#292127}
 .cv-panel .button{background:var(--cream);color:var(--rose-dark)}
 .personal-back{display:inline-block;margin-top:20px;font-size:11px;color:var(--rose-dark);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:650px){.education-grid,.achievement-grid,.personal-contact-grid{grid-template-columns:1fr}.achievement-feature{grid-column:auto}.personal-section{padding:55px 7%}.personal-hero{padding:65px 7%}}
+
+/* SINGLE-URL PORTFOLIO TABS */
+.portfolio-switch{display:flex;justify-content:center;gap:10px;padding:18px 6%;background:var(--paper);border-bottom:1px solid var(--line)}
+.portfolio-tab{border:1px solid var(--line);background:transparent;color:var(--muted);padding:12px 24px;font:600 11px var(--sans);letter-spacing:.04em;cursor:pointer;transition:.2s}
+.portfolio-tab:hover{border-color:var(--rose);color:var(--rose-dark)}
+.portfolio-tab.active{background:var(--rose-dark);border-color:var(--rose-dark);color:#fffaf4}
+#personalView[hidden],#courseView[hidden]{display:none!important}
+#personalView .personal-hero{margin:0}
+#personalView .personal-section:nth-of-type(even){background:var(--paper)}
+@media(max-width:600px){.portfolio-switch{padding:13px 5%;gap:7px}.portfolio-tab{flex:1;padding:11px 8px;font-size:10px}}
