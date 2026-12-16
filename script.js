@@ -61,8 +61,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   courseTab?.addEventListener("click", () => showPortfolio("course", true));
   personalTab?.addEventListener("click", () => showPortfolio("personal", true));
-  if (location.hash === "#personal") showPortfolio("personal");
-  else showPortfolio("course");
+  if (location.hash === "#personal" || location.hash.startsWith("#personal-")) {
+    showPortfolio("personal");
+    const requestedSection = location.hash.startsWith("#personal-")
+      ? document.getElementById(location.hash.slice("#personal-".length))
+      : null;
+    if (requestedSection) requestAnimationFrame(() => requestedSection.scrollIntoView({ behavior: "auto", block: "start" }));
+  } else showPortfolio("course");
 
   // Project detail pop-ups in the personal portfolio.
   const projectDialog = document.getElementById("projectDialog");
