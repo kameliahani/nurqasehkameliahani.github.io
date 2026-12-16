@@ -368,3 +368,94 @@ body.dark .topbar,body.dark .theme-toggle{color:var(--ink)}
  #courseView .summary-paper{padding:25px 20px}
  #courseView .source-list{padding:5px 17px}
 }
+
+
+/* Floating mini motifs across every portfolio chapter */
+@keyframes journalFloat{
+  0%,100%{transform:translate3d(0,0,0) rotate(-7deg)}
+  50%{transform:translate3d(0,-11px,0) rotate(8deg)}
+}
+@keyframes journalFloatAlt{
+  0%,100%{transform:translate3d(0,0,0) rotate(8deg)}
+  50%{transform:translate3d(0,9px,0) rotate(-8deg)}
+}
+#courseView .section-heading:after,#personalView .section-heading:after{
+  position:absolute;right:5px;top:4px;display:grid;place-items:center;
+  width:42px;height:42px;border:1px solid rgba(183,126,131,.28);
+  border-radius:50%;background:var(--blush);color:var(--rose-dark);
+  font:20px var(--serif);box-shadow:0 8px 22px rgba(100,66,67,.08);
+  animation:journalFloat 5.5s ease-in-out infinite;pointer-events:none;
+}
+#courseView #journey .section-heading:after{content:"✳"}
+#courseView #evidence .section-heading:after{content:"✎";animation-delay:-1.3s}
+#courseView #summary .section-heading:after{content:"♡";animation-delay:-2.1s}
+#courseView #sources .section-heading:after{content:"✧";animation-delay:-.7s}
+#personalView #story .section-heading:after{content:"♡"}
+#personalView #education .section-heading:after{content:"✿";animation-delay:-1.5s}
+#personalView #work .section-heading:after{content:"✦";animation-delay:-2.4s}
+#personalView #achievements .section-heading:after{content:"★";animation-delay:-.9s}
+#personalView #contact .section-heading:after{content:"✉";animation-delay:-1.8s}
+#courseView .topic-card:nth-child(3n + 1):after,
+#personalView .fact:nth-child(odd):after{
+  content:"✧";position:absolute;right:18px;top:15px;color:var(--rose);
+  font-size:15px;opacity:.72;animation:journalFloatAlt 6s ease-in-out infinite;pointer-events:none;
+}
+#courseView .topic-card:nth-child(3n + 2):after{content:"·  ✦";font-size:17px;letter-spacing:5px}
+#courseView .topic-card:nth-child(3n):after{content:"♡";font-size:15px}
+#personalView .story-card{position:relative}
+#personalView .story-card:after{border-color:rgba(183,126,131,.24)}
+#personalView .fact{position:relative;overflow:hidden}
+#personalView .fact:before{content:"";position:absolute;right:-18px;top:-24px;width:66px;height:66px;border:1px solid rgba(183,126,131,.18);border-radius:50%;pointer-events:none}
+#personalView .fact:nth-child(even):before{border-radius:12px;transform:rotate(28deg)}
+#personalView .story-quote{box-shadow:0 12px 28px rgba(40,24,31,.12)}
+#courseView .evidence-card:nth-of-type(odd) .evidence-index:after{content:" ✧";color:var(--rose);font-size:15px}
+#courseView .summary-points>div:nth-child(odd){border-top:3px solid var(--rose)}
+#courseView .summary-points>div:nth-child(even){border-top:3px solid var(--blush-deep)}
+
+/* Dark-mode contrast for the About Me information boxes */
+body.dark #personalView .story-card{
+  background:linear-gradient(145deg,#332830 0%,#2b2229 100%);
+  border-color:#58404a;
+  box-shadow:0 18px 42px rgba(0,0,0,.28);
+}
+body.dark #personalView .fact{
+  background:#352a32;border-color:#59434c;
+  box-shadow:0 7px 18px rgba(0,0,0,.18);
+}
+body.dark #personalView .fact:hover{
+  background:#40313a;border-color:#d39ba1;
+  box-shadow:0 10px 24px rgba(0,0,0,.25);
+}
+body.dark #personalView .fact-icon{
+  background:#4b3540;color:#f0c4c8;
+}
+body.dark #personalView .fact small{color:#e7b9bf}
+body.dark #personalView .fact strong{color:#f4e9e6}
+body.dark #personalView .fact-number{color:#c58e98}
+body.dark #personalView .story-quote{
+  background:linear-gradient(135deg,#754b59,#563746);
+  color:#fff4f1;
+}
+body.dark #personalView .story-quote p{color:#fff4f1}
+body.dark #personalView .quote-caption{color:#f0cbd0}
+body.dark #personalView .story-card .story-signoff .signature{color:#edbfc5}
+body.dark #personalView .story-layout:after{
+  background:#4a3540;color:#f5d2d5;border:1px solid #79515e;
+}
+body.dark #courseView .section-heading:after,
+body.dark #personalView .section-heading:after{
+  background:#49353f;border-color:#75515e;color:#f1c6cb;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+body.dark #personalView .fact:before{border-color:rgba(211,155,161,.2)}
+@media(max-width:650px){
+  #courseView .section-heading:after,#personalView .section-heading:after{
+    width:32px;height:32px;font-size:16px;right:0;top:0;
+  }
+  #courseView .section-heading{padding-right:36px}
+  #personalView .section-heading{padding-right:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  #courseView .section-heading:after,#personalView .section-heading:after,
+  #courseView .topic-card:after,#personalView .fact:after{animation:none!important}
+}
