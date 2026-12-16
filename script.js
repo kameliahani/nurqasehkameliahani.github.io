@@ -52,3 +52,18 @@ themeToggle?.addEventListener("click", () => {
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
+document.addEventListener("DOMContentLoaded", () => {
+    const photos = document.querySelectorAll(".profile-photo");
+
+    if (photos.length < 2) return;
+
+    let currentPhoto = 0;
+
+    setInterval(() => {
+        photos[currentPhoto].classList.remove("active");
+
+        currentPhoto = (currentPhoto + 1) % photos.length;
+
+        photos[currentPhoto].classList.add("active");
+    }, 4000);
+});
