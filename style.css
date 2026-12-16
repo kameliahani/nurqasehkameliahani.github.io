@@ -672,3 +672,24 @@ body.dark .portrait-orbit{border-color:rgba(211,155,161,.3)}
   .portrait-orbit-two{right:calc(8% + 34px);top:53px}
   .portrait-spark{right:12%;top:4%}
 }
+
+
+/* More compact main landing hero typography and portrait */
+.landing-hero h1{
+  font-size:clamp(2.35rem,4.6vw,4.1rem);
+  line-height:1.1;
+  max-width:760px;
+}
+.landing-portrait{min-height:330px}
+.landing-portrait-frame{width:min(100%,270px);padding:11px 11px 14px}
+.landing-portrait-frame img{height:300px}
+.portrait-orbit-one{width:292px;height:292px;right:4px;top:18px}
+.portrait-orbit-two{width:232px;height:232px;right:34px;top:48px}
+@media(max-width:760px){
+  .landing-hero h1{font-size:clamp(2.1rem,7.5vw,3.2rem)}
+  .landing-portrait{min-height:320px;width:min(100%,350px)}
+  .landing-portrait-frame{width:min(74%,255px)}
+  .landing-portrait-frame img{height:275px}
+  .portrait-orbit-one{width:270px;height:270px;right:7%;top:18px}
+  .portrait-orbit-two{width:218px;height:218px;right:calc(7% + 26px);top:44px}
+}
