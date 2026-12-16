@@ -25,3 +25,22 @@ if (photos.length > 1) {
     photos[currentPhoto].classList.add("active");
   }, 4000);
 }
+
+const courseTab = document.getElementById("courseTab");
+const personalTab = document.getElementById("personalTab");
+const courseView = document.getElementById("courseView");
+const personalView = document.getElementById("personalView");
+
+function showPortfolio(view) {
+  const showPersonal = view === "personal";
+  courseView.hidden = showPersonal;
+  personalView.hidden = !showPersonal;
+  courseTab.classList.toggle("active", !showPersonal);
+  personalTab.classList.toggle("active", showPersonal);
+  courseTab.setAttribute("aria-selected", String(!showPersonal));
+  personalTab.setAttribute("aria-selected", String(showPersonal));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+courseTab?.addEventListener("click", () => showPortfolio("course"));
+personalTab?.addEventListener("click", () => showPortfolio("personal"));
