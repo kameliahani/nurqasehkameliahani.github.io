@@ -480,3 +480,72 @@ body.dark #courseView .faculty-strip .utm-lockup{background:#fff;border-color:#e
 #courseView .faculty-strip .utm-lockup .utm-mark{display:block;width:100%;height:auto;max-width:500px;max-height:118px;object-fit:contain;object-position:center;border:0;padding:0;background:#fff;filter:none;}
 body.dark #courseView .faculty-strip .utm-lockup{background:#fff;border-color:#e8ddda;box-shadow:0 5px 18px rgba(0,0,0,.22)}
 @media(max-width:650px){#courseView .faculty-strip .utm-lockup{width:min(500px,88vw);min-height:0;padding:8px 10px}#courseView .faculty-strip .utm-lockup .utm-mark{max-height:100px}}
+
+
+/* Achievement section: richer editorial details and a clearer milestone label */
+#personalView #achievements{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background-image:
+    radial-gradient(rgba(183,126,131,.14) .85px,transparent .95px),
+    radial-gradient(ellipse at 92% 18%,rgba(222,184,180,.28),transparent 34%),
+    linear-gradient(135deg,var(--paper),var(--cream) 58%,var(--blush));
+  background-size:18px 18px,auto,auto;
+}
+#personalView #achievements:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:300px;height:300px;
+  right:-112px;top:72px;
+  border:1px solid rgba(166,108,119,.24);
+  border-radius:50%;
+  box-shadow:0 0 0 18px rgba(183,126,131,.045),0 0 0 38px rgba(183,126,131,.035);
+  pointer-events:none;
+}
+#personalView #achievements:after{
+  content:"✳     ·     ✧";
+  position:absolute;
+  z-index:0;
+  left:4%;bottom:42px;
+  color:rgba(151,94,106,.32);
+  font:24px var(--serif);
+  letter-spacing:13px;
+  transform:rotate(-13deg);
+  pointer-events:none;
+}
+#personalView #achievements > *{position:relative;z-index:1}
+#personalView .achievement-tag{
+  background:#f4dfe0;
+  border:1px solid #e6c2c5;
+  color:#68434b;
+  font-weight:800;
+  box-shadow:0 4px 12px rgba(48,25,32,.12);
+}
+#personalView .featured-achievement .achievement-tag{
+  background:#f4dfe0;
+  border-color:#f4dfe0;
+  color:#68434b;
+}
+body.dark #personalView #achievements{
+  background-image:
+    radial-gradient(rgba(211,155,161,.13) .85px,transparent .95px),
+    radial-gradient(ellipse at 92% 18%,rgba(151,94,106,.18),transparent 36%),
+    linear-gradient(135deg,#30262d,#292127 62%,#352a31);
+}
+body.dark #personalView #achievements:before{
+  border-color:rgba(211,155,161,.22);
+  box-shadow:0 0 0 18px rgba(211,155,161,.045),0 0 0 38px rgba(211,155,161,.03);
+}
+body.dark #personalView #achievements:after{color:rgba(230,178,183,.34)}
+body.dark #personalView .achievement-tag,
+body.dark #personalView .featured-achievement .achievement-tag{
+  background:#f1d8da;
+  border-color:#f1d8da;
+  color:#57343d;
+}
+@media(max-width:650px){
+  #personalView #achievements:before{width:210px;height:210px;right:-112px;top:115px}
+  #personalView #achievements:after{left:2%;bottom:20px;font-size:19px;letter-spacing:7px}
+}
