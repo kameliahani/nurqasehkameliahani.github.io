@@ -88,6 +88,27 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+
+  const achievementDetails = {
+    ytm: { eyebrow: "SCHOLARSHIP · 5 NOVEMBER 2026", title: "YTM Future Leader Scholarship", text: "Recognised as a YTM Future Leader Scholar in the IT & Digital area. This milestone represents an opportunity to continue developing academically and professionally." },
+    cgpa: { eyebrow: "ACADEMIC MILESTONE", title: "Matriculation CGPA · 3.84", text: "Achieved a CGPA of 3.84 at Kolej Matrikulasi Selangor during the 2025–2026 academic session." },
+    spm: { eyebrow: "ACADEMIC MILESTONE", title: "SPM · 6A 3B", text: "Completed secondary education at MRSM Bentong with 6As and 3Bs in the Sijil Pelajaran Malaysia examination." },
+    leadership: { eyebrow: "LEADERSHIP & SERVICE", title: "Student Representative Leadership", text: "Developed communication, teamwork and organisational experience through student representative roles at MRSM Bentong and Kolej Matrikulasi Selangor." },
+    language: { eyebrow: "LANGUAGE PROFICIENCY", title: "MUET 4.0 · CEFR C1", text: "A language proficiency milestone reflecting English communication skills developed throughout my academic journey." }
+  };
+
+  document.querySelectorAll("[data-achievement]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const detail = achievementDetails[button.dataset.achievement];
+      if (!detail || !projectDialog) return;
+      if (dialogEyebrow) dialogEyebrow.textContent = detail.eyebrow;
+      if (dialogTitle) dialogTitle.textContent = detail.title;
+      if (dialogText) dialogText.textContent = detail.text;
+      if (typeof projectDialog.showModal === "function") projectDialog.showModal();
+      else projectDialog.setAttribute("open", "");
+    });
+  });
+
   document.querySelectorAll("[data-project]").forEach((button) => {
     button.addEventListener("click", () => {
       const detail = projectDetails[button.dataset.project];
