@@ -573,3 +573,102 @@ body.dark .landing-card p{color:#d1c1c7}
 body.dark .landing-hero h1 em{color:#e7b6bb}
 .page-next-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap;max-width:1100px;margin:0 auto 56px;padding:0 24px}
 @media(max-width:760px){.landing-cards{grid-template-columns:1fr}.landing-card{min-height:250px}.main-nav{gap:10px;flex-wrap:wrap}.main-nav a{font-size:.78rem}}
+
+
+/* Main landing page: formal framed profile portrait beside the welcome heading */
+.landing-intro{
+  display:grid;
+  grid-template-columns:minmax(0,1.18fr) minmax(250px,.72fr);
+  align-items:center;
+  gap:clamp(34px,6vw,86px);
+}
+.landing-copy{min-width:0}
+.landing-copy .hero-lead{max-width:620px}
+.landing-portrait{
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:390px;
+  isolation:isolate;
+}
+.landing-portrait-frame{
+  position:relative;
+  z-index:2;
+  width:min(100%,310px);
+  padding:13px 13px 17px;
+  background:#fffdf9;
+  border:1px solid #dfc8c7;
+  outline:1px solid rgba(137,91,99,.36);
+  outline-offset:6px;
+  box-shadow:0 22px 55px rgba(79,48,55,.16);
+  transform:rotate(1deg);
+}
+.landing-portrait-frame:before{
+  content:"";
+  position:absolute;
+  inset:6px;
+  border:1px solid rgba(183,126,131,.24);
+  pointer-events:none;
+}
+.landing-portrait-frame img{
+  display:block;
+  position:relative;
+  width:100%;
+  height:350px;
+  object-fit:cover;
+  object-position:center 28%;
+  border:1px solid #eadcda;
+}
+.portrait-overline{
+  display:block;
+  padding:2px 0 10px;
+  text-align:center;
+  color:#895b63;
+  font:700 9px var(--sans);
+  letter-spacing:.2em;
+}
+.portrait-caption{
+  display:block;
+  padding-top:13px;
+  text-align:center;
+  color:#493c3d;
+  font:500 14px var(--serif);
+  letter-spacing:.015em;
+}
+.portrait-caption span{color:#b77e83;padding:0 5px}
+.portrait-orbit{
+  position:absolute;
+  z-index:-1;
+  border:1px solid rgba(183,126,131,.3);
+  border-radius:50%;
+  pointer-events:none;
+}
+.portrait-orbit-one{width:330px;height:330px;right:0;top:24px}
+.portrait-orbit-two{width:260px;height:260px;right:34px;top:59px;border-style:dashed;opacity:.6}
+.portrait-spark{
+  position:absolute;
+  z-index:3;
+  right:4%;top:8%;
+  color:var(--rose-dark);
+  font:30px var(--serif);
+  text-shadow:0 4px 15px rgba(183,126,131,.2);
+}
+body.dark .landing-portrait-frame{
+  background:#fdf9f5;
+  border-color:#d8b6b9;
+  box-shadow:0 22px 55px rgba(0,0,0,.35);
+}
+body.dark .landing-portrait-frame img{border-color:#eadcda}
+body.dark .portrait-overline{color:#68434b}
+body.dark .portrait-caption{color:#493c3d}
+body.dark .portrait-orbit{border-color:rgba(211,155,161,.3)}
+@media(max-width:760px){
+  .landing-intro{grid-template-columns:1fr;gap:12px}
+  .landing-portrait{min-height:370px;margin:0 auto;width:min(100%,390px)}
+  .landing-portrait-frame{width:min(78%,290px)}
+  .landing-portrait-frame img{height:320px}
+  .portrait-orbit-one{right:8%;top:18px}
+  .portrait-orbit-two{right:calc(8% + 34px);top:53px}
+  .portrait-spark{right:12%;top:4%}
+}
