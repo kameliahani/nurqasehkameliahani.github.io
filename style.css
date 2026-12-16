@@ -225,3 +225,35 @@ body.dark .evidence-section{background:#292127}
 #personalView .featured-achievement .achievement-more:hover{background:#fffaf4;color:var(--rose-dark)}
 #personalView .featured-achievement .achievement-symbol{font-size:30px;color:#fff1d8}
 @media(max-width:650px){#personalView .project-link,#personalView .achievement-more{min-height:40px}}
+
+
+/* Personal portfolio: desktop-inspired section navigation dock */
+#personalView .personal-dock{
+  position:sticky;top:78px;z-index:15;display:flex;justify-content:center;align-items:center;
+  gap:8px;padding:12px 5%;background:rgba(255,250,244,.94);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(14px);
+}
+#personalView .dock-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:40px;padding:10px 15px;border:1px solid var(--blush-deep);
+  border-radius:7px;background:var(--paper);color:var(--rose-dark);
+  font:700 10px var(--sans);letter-spacing:.025em;white-space:nowrap;
+  box-shadow:0 3px 0 rgba(137,91,99,.08);transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease;
+}
+#personalView .dock-button span{font-size:14px;line-height:1}
+#personalView .dock-button:hover,#personalView .dock-button:focus-visible{
+  transform:translateY(-2px);background:var(--blush);border-color:var(--rose);
+  outline:none;box-shadow:0 5px 12px rgba(100,66,67,.1);
+}
+#personalView .dock-button.active{
+  background:var(--rose-dark);border-color:var(--rose-dark);color:#fffaf4;
+  box-shadow:0 3px 0 rgba(81,52,57,.18);
+}
+body.dark #personalView .personal-dock{background:rgba(33,28,32,.94)}
+@media(max-width:850px){
+  #personalView .personal-dock{justify-content:flex-start;overflow-x:auto;top:0;padding:10px 5%;scrollbar-width:thin}
+  #personalView .dock-button{flex:0 0 auto}
+}
+@media(max-width:480px){
+  #personalView .dock-button{padding:9px 12px;font-size:9px}
+}
