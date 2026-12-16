@@ -128,3 +128,10 @@ body.dark .evidence-section{background:#292127}
 #personalView .personal-hero{margin:0}
 #personalView .personal-section:nth-of-type(even){background:var(--paper)}
 @media(max-width:600px){.portfolio-switch{padding:13px 5%;gap:7px}.portfolio-tab{flex:1;padding:11px 8px;font-size:10px}}
+
+
+/* Secondary hero action button */
+.button-outline{border:1px solid var(--rose);background:transparent;color:var(--rose-dark);cursor:pointer;font-family:var(--sans)}
+.button-outline:hover{background:var(--blush);color:var(--rose-dark)}
+.hero-actions .button{white-space:nowrap}
+@media(max-width:650px){.hero-actions{flex-wrap:wrap}}
