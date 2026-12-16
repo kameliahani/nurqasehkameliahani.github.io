@@ -21,12 +21,16 @@
         <a href="#evidence">Evidence & reflection</a>
         <a href="#summary">Course summary</a>
         <a href="#sources">Sources</a>
-        <a class="nav-highlight" href="personal.html">Personal portfolio ↗</a>
       </nav>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark theme">☾</button>
     </header>
 
-    <main>
+    <div class="portfolio-switch" role="tablist" aria-label="Portfolio sections">
+      <button class="portfolio-tab active" id="courseTab" type="button" role="tab" aria-selected="true" aria-controls="courseView">SCST1133 Coursework</button>
+      <button class="portfolio-tab" id="personalTab" type="button" role="tab" aria-selected="false" aria-controls="personalView">Personal Portfolio</button>
+    </div>
+
+    <main id="courseView">
       <section class="hero section" id="home">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-line"></span> SCST1133 · COURSE LEARNING PORTFOLIO</p>
@@ -150,9 +154,124 @@
       </section>
     </main>
 
+    <main id="personalView" hidden>
+
+    <section class="personal-hero">
+      <p class="eyebrow" style="justify-content:center">BEYOND THE CLASSROOM · PERSONAL PROFILE</p>
+      <h1>My journey, <em>milestones & aspirations.</em></h1>
+      <p>I'm Nurqaseh Kamelia Hani, a Computer Science student specialising in Data Engineering at Universiti Teknologi Malaysia. This page brings together my education, selected achievements and professional links.</p>
+      <a class="personal-back" href="index.html">← Return to SCST1133 learning portfolio</a>
+    </section>
+
+    <section class="personal-section" id="education">
+      <div class="section-heading">
+        <p class="eyebrow">01 / EDUCATION</p>
+        <h2>Where my learning <em>began.</em></h2>
+        <p class="section-intro">An overview of my academic journey and selected involvement.</p>
+      </div>
+      <div class="education-grid">
+        <article class="personal-card">
+          <span class="date">2020 — 2024</span>
+          <h3>MRSM Bentong</h3>
+          <p><strong>SPM: 6A 3B</strong></p>
+          <ul>
+            <li>Secretary, Student Representative Council (2023/2024).</li>
+            <li>Committee member, Badan Dakwah Rohani (2021–2023).</li>
+            <li>Participant, Malaysia Future Leaders School (2024).</li>
+            <li>Second place, ESPROF at school level (2024).</li>
+          </ul>
+        </article>
+        <article class="personal-card">
+          <span class="date">2025 — 2026</span>
+          <h3>Kolej Matrikulasi Selangor</h3>
+          <p><strong>CGPA: 3.84</strong></p>
+          <ul>
+            <li>Academic Executive, Student Representative Council (2025/2026).</li>
+            <li>Participant, National 3D Bridge Design Challenge (2025).</li>
+            <li>MasterMaths programme mentor in Semester 1 and Semester 2.</li>
+          </ul>
+        </article>
+        <article class="personal-card" style="grid-column:1/-1">
+          <span class="date">CURRENT</span>
+          <h3>Universiti Teknologi Malaysia</h3>
+          <p><strong>Bachelor of Computer Science (Data Engineering)</strong></p>
+          <p>Faculty of Computing · Developing foundations in computing, data, programming and responsible technology practice.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="personal-section" id="achievements">
+      <div class="section-heading">
+        <p class="eyebrow">02 / ACHIEVEMENTS & RECOGNITION</p>
+        <h2>Milestones worth <em>remembering.</em></h2>
+        <p class="section-intro">A selection of academic recognition, leadership and learning experiences.</p>
+      </div>
+      <div class="achievement-grid">
+        <article class="personal-card achievement-feature">
+          <span class="date">05 NOVEMBER 2026</span>
+          <h3>YTM Scholar</h3>
+          <p>Recipient of the Yayasan Telekom Malaysia (YTM) scholarship. A meaningful milestone in my academic journey.</p>
+        </article>
+        <article class="personal-card">
+          <span class="date">ACADEMIC</span>
+          <h3>SPM Achievement</h3>
+          <p>Achieved 6A 3B in the Sijil Pelajaran Malaysia examination at MRSM Bentong.</p>
+        </article>
+        <article class="personal-card">
+          <span class="date">ACADEMIC</span>
+          <h3>Matriculation Result</h3>
+          <p>Completed studies at Kolej Matrikulasi Selangor with a CGPA of 3.84.</p>
+        </article>
+        <article class="personal-card">
+          <span class="date">LEADERSHIP</span>
+          <h3>Student Leadership</h3>
+          <p>Served as Secretary of the Student Representative Council at MRSM Bentong and Academic Executive at Kolej Matrikulasi Selangor.</p>
+        </article>
+        <article class="personal-card">
+          <span class="date">MENTORSHIP</span>
+          <h3>MasterMaths Mentor</h3>
+          <p>Supported the MasterMaths programme as a mentor during both semesters.</p>
+        </article>
+      </div>
+      <p class="privacy-note">Add certificate images to this section only after checking that student ID numbers, QR codes and other private details are not visible.</p>
+    </section>
+
+    <section class="personal-section" id="contact">
+      <div class="section-heading">
+        <p class="eyebrow">03 / CONTACT & SOCIAL LINKS</p>
+        <h2>Let's stay <em>connected.</em></h2>
+        <p class="section-intro">Find my professional and public profiles below. Replace the placeholder destinations with your own links before publishing.</p>
+      </div>
+      <div class="personal-contact-grid">
+        <a class="personal-contact" href="YOUR_LINKEDIN_URL" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>↗</strong></a>
+        <a class="personal-contact" href="https://github.com/kameliahani" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>↗</strong></a>
+        <a class="personal-contact" href="YOUR_INSTAGRAM_URL" target="_blank" rel="noopener noreferrer"><span>Instagram</span><strong>↗</strong></a>
+        <a class="personal-contact" href="YOUR_TIKTOK_URL" target="_blank" rel="noopener noreferrer"><span>TikTok</span><strong>↗</strong></a>
+        <a class="personal-contact" href="YOUR_FACEBOOK_URL" target="_blank" rel="noopener noreferrer"><span>Facebook</span><strong>↗</strong></a>
+        <a class="personal-contact" href="mailto:YOUR_EMAIL@example.com"><span>Email</span><strong>↗</strong></a>
+      </div>
+    </section>
+
+    <section class="personal-section" id="cv">
+      <div class="section-heading">
+        <p class="eyebrow">04 / CURRICULUM VITAE</p>
+        <h2>A closer look at <em>my experience.</em></h2>
+        <p class="section-intro">Access my CV for a concise overview of my education, skills, involvement and experience.</p>
+      </div>
+      <div class="cv-panel">
+        <div><p class="mini-label">CURRICULUM VITAE · PDF</p><h3>Nurqaseh Kamelia Hani</h3><p>Upload your latest CV to the repository root using the filename shown on the buttons.</p></div>
+        <div class="hero-actions">
+          <a class="button" href="Nurqaseh_Kamelia_Hani_CV.pdf" target="_blank" rel="noopener noreferrer">View my CV ↗</a>
+          <a class="button" href="Nurqaseh_Kamelia_Hani_CV.pdf" download="Nurqaseh_Kamelia_Hani_CV.pdf">Download PDF ↓</a>
+        </div>
+      </div>
+    </section>
+  
+    </main>
+
     <footer class="footer">
       <a class="brand" href="#home"><span class="brand-mark">n.</span><span>nurqaseh's learning journal</span></a>
-      <span>SCST1133 · Learning portfolio · © <span id="year"></span></span>
+      <span>Learning & personal portfolio · © <span id="year"></span></span>
       <a href="#home" class="back-top">Back to top ↑</a>
     </footer>
   </div>
