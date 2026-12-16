@@ -476,7 +476,7 @@ body.dark #courseView .faculty-strip .utm-lockup{background:#fff;border-color:#e
 
 
 /* Use the real UTM logo image from a UTM-hosted website */
-#courseView .faculty-strip .utm-lockup{width:min(390px,88vw);height:112px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0;background:#fff;border:1px solid #eee6e3;border-radius:8px;}
-#courseView .faculty-strip .utm-lockup .utm-mark{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;border:0;padding:0;background:#fff;filter:none;}
+#courseView .faculty-strip .utm-lockup{width:min(530px,88vw);min-height:90px;height:auto;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:10px 14px;background:#fff;border:1px solid #eee6e3;border-radius:8px;}
+#courseView .faculty-strip .utm-lockup .utm-mark{display:block;width:100%;height:auto;max-width:500px;max-height:118px;object-fit:contain;object-position:center;border:0;padding:0;background:#fff;filter:none;}
 body.dark #courseView .faculty-strip .utm-lockup{background:#fff;border-color:#e8ddda;box-shadow:0 5px 18px rgba(0,0,0,.22)}
-@media(max-width:650px){#courseView .faculty-strip .utm-lockup{width:min(360px,88vw);height:104px}}
+@media(max-width:650px){#courseView .faculty-strip .utm-lockup{width:min(500px,88vw);min-height:0;padding:8px 10px}#courseView .faculty-strip .utm-lockup .utm-mark{max-height:100px}}
